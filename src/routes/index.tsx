@@ -1,23 +1,46 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { GameShell } from "@/components/GameShell";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Arcana — Visual Novel Multiplayer" },
+      { name: "description", content: "Crie uma sala, reúna até 5 jogadores e vivam juntos uma campanha guiada pelo tarot." },
+      { property: "og:title", content: "Arcana — Visual Novel Multiplayer" },
+      { property: "og:description", content: "Campanha de 20 rodadas guiada por cartas de tarot." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  const [codigo, setCodigo] = useState("");
+  const criar = () => navigate({ to: "/sala/$codigo", params: { codigo: Math.random().toString(36).slice(2, 7).toUpperCase() } });
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <GameShell>
+      <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <p className="font-serif text-xl italic text-muted-foreground">Uma história escrita pelas suas escolhas</p>
+        <h1 className="text-gold mt-2 text-6xl font-bold md:text-8xl">ARCANA</h1>
+        <p className="mt-4 max-w-md text-muted-foreground">Até 5 jogadores · 4 etapas · 20 rodadas · o destino nas cartas</p>
+        <div className="panel mt-10 w-full max-w-sm space-y-4 p-6">
+          <Button size="lg" className="glow w-full font-display tracking-widest" onClick={criar}>Criar sala</Button>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />ou<span className="h-px flex-1 bg-border" /></div>
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => { e.preventDefault(); if (codigo) navigate({ to: "/sala/$codigo", params: { codigo: codigo.toUpperCase() } }); }}
+          >
+            <Input placeholder="Código da sala" value={codigo} onChange={(e) => setCodigo(e.target.value)} className="uppercase" />
+            <Button variant="secondary" type="submit">Entrar</Button>
+          </form>
+        </div>
+      </div>
+    </GameShell>
   );
 }

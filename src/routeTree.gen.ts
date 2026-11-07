@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CartasRouteImport } from './routes/cartas'
+import { Route as FimRouteImport } from './routes/fim'
+import { Route as JogoRouteImport } from './routes/jogo'
+import { Route as PersonagemRouteImport } from './routes/personagem'
+import { Route as SalaCodigoRouteImport } from './routes/sala.$codigo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartasRoute = CartasRouteImport.update({
+  id: '/cartas',
+  path: '/cartas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FimRoute = FimRouteImport.update({
+  id: '/fim',
+  path: '/fim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JogoRoute = JogoRouteImport.update({
+  id: '/jogo',
+  path: '/jogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonagemRoute = PersonagemRouteImport.update({
+  id: '/personagem',
+  path: '/personagem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SalaCodigoRoute = SalaCodigoRouteImport.update({
+  id: '/sala/$codigo',
+  path: '/sala/$codigo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cartas': typeof CartasRoute
+  '/fim': typeof FimRoute
+  '/jogo': typeof JogoRoute
+  '/personagem': typeof PersonagemRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cartas': typeof CartasRoute
+  '/fim': typeof FimRoute
+  '/jogo': typeof JogoRoute
+  '/personagem': typeof PersonagemRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cartas': typeof CartasRoute
+  '/fim': typeof FimRoute
+  '/jogo': typeof JogoRoute
+  '/personagem': typeof PersonagemRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/cartas' | '/fim' | '/jogo' | '/personagem' | '/sala/$codigo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cartas' | '/fim' | '/jogo' | '/personagem' | '/sala/$codigo'
+  id:
+    | '__root__'
+    | '/'
+    | '/cartas'
+    | '/fim'
+    | '/jogo'
+    | '/personagem'
+    | '/sala/$codigo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartasRoute: typeof CartasRoute
+  FimRoute: typeof FimRoute
+  JogoRoute: typeof JogoRoute
+  PersonagemRoute: typeof PersonagemRoute
+  SalaCodigoRoute: typeof SalaCodigoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cartas': {
+      id: '/cartas'
+      path: '/cartas'
+      fullPath: '/cartas'
+      preLoaderRoute: typeof CartasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fim': {
+      id: '/fim'
+      path: '/fim'
+      fullPath: '/fim'
+      preLoaderRoute: typeof FimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jogo': {
+      id: '/jogo'
+      path: '/jogo'
+      fullPath: '/jogo'
+      preLoaderRoute: typeof JogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personagem': {
+      id: '/personagem'
+      path: '/personagem'
+      fullPath: '/personagem'
+      preLoaderRoute: typeof PersonagemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sala/$codigo': {
+      id: '/sala/$codigo'
+      path: '/sala/$codigo'
+      fullPath: '/sala/$codigo'
+      preLoaderRoute: typeof SalaCodigoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartasRoute: CartasRoute,
+  FimRoute: FimRoute,
+  JogoRoute: JogoRoute,
+  PersonagemRoute: PersonagemRoute,
+  SalaCodigoRoute: SalaCodigoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

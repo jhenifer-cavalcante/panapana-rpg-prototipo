@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GameShell } from "@/components/GameShell";
+import { definirCartaAtiva } from "@/lib/inventario";
 import { baralho, jogadoresMock, sortearCartas, ETAPAS, RODADAS_POR_ETAPA, type Carta } from "@/lib/game";
 
 export const Route = createFileRoute("/cartas")({
@@ -60,7 +61,7 @@ function Cartas() {
           </div>
           <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
             <span>Votos: 2/3 concordam</span>
-            <Button size="lg" className="glow font-display tracking-widest" onClick={() => navigate({ to: "/jogo", search: { rodada: (etapa - 1) * RODADAS_POR_ETAPA + 1 } })}>
+            <Button size="lg" className="glow font-display tracking-widest" onClick={() => { const c = cartas[sel]; if (c) definirCartaAtiva({ carta: c, alvo, etapa }); navigate({ to: "/jogo", search: { rodada: (etapa - 1) * RODADAS_POR_ETAPA + 1 } }); }}>
               Confirmar destino
             </Button>
           </div>

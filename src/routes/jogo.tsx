@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Inventario } from "@/components/Inventario";
 import { Etapas } from "@/components/GameShell";
-import cena from "@/assets/cena-floresta.jpg";
 import { etapaDaRodada, jogadoresMock, RODADAS_POR_ETAPA, TOTAL_RODADAS } from "@/lib/game";
+import { cenaDaRodada } from "@/lib/historia";
 
 export const Route = createFileRoute("/jogo")({
   validateSearch: (s: Record<string, unknown>) => ({ rodada: Math.min(TOTAL_RODADAS, Math.max(1, Number(s["rodada"]) || 1)) }),
@@ -30,6 +30,7 @@ function Jogo() {
   const navigate = useNavigate();
   const [voto, setVoto] = useState<number | null>(null);
   const etapa = etapaDaRodada(rodada);
+  const cena = cenaDaRodada(rodada);
 
   const avancar = () => {
     setVoto(null);
@@ -40,7 +41,7 @@ function Jogo() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
-      <img src={cena} alt="Estrada enluarada até um castelo em ruínas" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />
+      <img key={rodada} src={cena.imagem} alt={`Cena da rodada ${rodada}`} width={1280} height={720} className="absolute inset-0 h-full w-full object-cover" />
       <div className="veil absolute inset-0" />
       <Inventario />
       <header className="relative z-10 mx-auto w-full max-w-6xl space-y-3 px-4 pt-4 pr-16">
@@ -57,9 +58,7 @@ function Jogo() {
       <div className="relative z-10 mx-auto mt-auto w-full max-w-4xl px-4 pb-8 lg:pr-80">
         <div className="panel p-6">
           <p className="font-display text-primary">Narrador</p>
-          <p className="mt-2 font-serif text-xl leading-relaxed md:text-2xl">
-            A lua derrama prata sobre a estrada partida. Ao longe, as janelas do castelo ardem com uma luz que não deveria existir. A carta da etapa pulsa no bolso do grupo… o que vocês farão?
-          </p>
+          <p className="mt-2 font-serif text-xl leading-relaxed md:text-2xl">{cena.texto}</p>
         </div>
         <div className="mt-4 grid gap-3">
           {ESCOLHAS.map((e, i) => (

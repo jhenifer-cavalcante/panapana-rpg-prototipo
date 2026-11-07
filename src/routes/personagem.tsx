@@ -12,6 +12,8 @@ export const Route = createFileRoute("/personagem")({
       { name: "description", content: "Escolha nome, classe e distribua os atributos do seu personagem." },
       { property: "og:title", content: "Criar personagem — Arcana" },
       { property: "og:description", content: "Personalize seu herói antes da campanha." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Personagem,

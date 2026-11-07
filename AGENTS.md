@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep inventory ownership explicit in the inventory model, with one replaceable active-card slot, so group and player belongings cannot be mixed.
+- Share vote grouping between story and tarot choices; the current frontend demo only records the local player's vote and must not fabricate remote votes.

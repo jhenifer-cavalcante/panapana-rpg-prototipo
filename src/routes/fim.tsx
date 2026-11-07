@@ -10,6 +10,8 @@ export const Route = createFileRoute("/fim")({
       { name: "description", content: "O destino do grupo foi selado após 20 rodadas." },
       { property: "og:title", content: "Fim da campanha — Arcana" },
       { property: "og:description", content: "Resumo final da campanha." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Fim,

@@ -10,6 +10,8 @@ export const Route = createFileRoute("/sala/$codigo")({
       { name: "description", content: "Saguão da sala: aguarde os companheiros de jornada." },
       { property: "og:title", content: `Sala ${params.codigo} — Arcana` },
       { property: "og:description", content: "Saguão multiplayer do Arcana." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Sala,

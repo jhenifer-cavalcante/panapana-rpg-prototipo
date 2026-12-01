@@ -6,14 +6,15 @@ import { definirCartaAtiva } from "@/lib/inventario";
 import { Votantes, ResumoVotos } from "@/components/Votos";
 import { useVotacao } from "@/lib/votacao";
 import { baralho, jogadoresMock, sortearCartas, ETAPAS, RODADAS_POR_ETAPA, type Carta } from "@/lib/game";
+import carta from "@/assets/cartas.jpg";
 
 export const Route = createFileRoute("/cartas")({
   validateSearch: (s: Record<string, unknown>) => ({ etapa: Math.min(ETAPAS, Math.max(1, Number(s["etapa"]) || 1)) }),
   head: () => ({
     meta: [
-      { title: "Tiragem de cartas — Arcana" },
+      { title: "Tiragem de cartas — PanaPanã" },
       { name: "description", content: "O grupo escolhe 1 de 3 cartas de tarot e decide quem recebe seu destino." },
-      { property: "og:title", content: "Tiragem de cartas — Arcana" },
+      { property: "og:title", content: "Tiragem de cartas — PanaPanã" },
       { property: "og:description", content: "Escolha a carta que moldará a próxima etapa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +46,7 @@ function Cartas() {
   useEffect(() => { setCartas(sortearCartas()); setAlvo("grupo"); }, [etapa]);
 
   return (
-    <GameShell>
+    <GameShell bg={carta}>
       <div className="text-center">
         <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Etapa {etapa} de {ETAPAS}</p>
         <h2 className="mt-2 text-4xl">A tiragem do destino</h2>

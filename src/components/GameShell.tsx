@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import capa from "@/assets/capa.jpg";
 
-export function GameShell({ children, bg = capa }: { children: ReactNode; bg?: string }) {
+export function GameShell({ children, bg }: { children: ReactNode; bg?: string }) {
   return (
     <div className="relative min-h-screen overflow-hidden">
       <img src={bg} alt="" width={1600} height={912} className="absolute inset-0 h-full w-full object-cover" />

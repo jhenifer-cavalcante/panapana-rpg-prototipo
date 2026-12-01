@@ -2,14 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { GameShell } from "@/components/GameShell";
 import { jogadoresMock, MAX_JOGADORES } from "@/lib/game";
+import capa from "@/assets/capa.jpg";
 
 export const Route = createFileRoute("/sala/$codigo")({
   head: ({ params }) => ({
     meta: [
       { title: `Sala ${params.codigo} — Arcana` },
       { name: "description", content: "Saguão da sala: aguarde os companheiros de jornada." },
-      { property: "og:title", content: `Sala ${params.codigo} — Arcana` },
-      { property: "og:description", content: "Saguão multiplayer do Arcana." },
+      { property: "og:title", content: `Sala ${params.codigo} — PanaPanã` },
+      { property: "og:description", content: "Saguão multiplayer do PanaPanã." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,10 +21,11 @@ export const Route = createFileRoute("/sala/$codigo")({
 function Sala() {
   const { codigo } = Route.useParams();
   const vagas = MAX_JOGADORES - jogadoresMock.length;
+  
   return (
-    <GameShell>
+    <GameShell bg={capa}>
       <header className="flex items-center justify-between">
-        <Link to="/" className="font-display text-gold text-xl">ARCANA</Link>
+        <Link to="/" className="font-display text-gold text-xl">PANAPANÃ</Link>
         <div className="panel px-4 py-2 text-sm">Código: <span className="font-display tracking-[0.3em] text-primary">{codigo}</span></div>
       </header>
       <div className="flex flex-1 flex-col items-center justify-center">
@@ -43,7 +45,7 @@ function Sala() {
           ))}
         </div>
         <div className="mt-10 flex gap-3">
-          <Button asChild variant="secondary" size="lg"><Link to="/personagem">Editar personagem</Link></Button>
+          <Button asChild variant="secondary" size="lg"><Link to="/personagem" search={{ codigo: codigo}}>Editar personagem</Link></Button>
           <Button asChild size="lg" className="glow font-display tracking-widest"><Link to="/cartas" search={{ etapa: 1 }}>Iniciar campanha</Link></Button>
         </div>
       </div>
